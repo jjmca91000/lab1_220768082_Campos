@@ -3,11 +3,9 @@
 ;__________________ DEFINICIONES______________________
 
 ;Constructores 
-(define (crear-usuario id nombre)
-  ;un usuario es un par en donde el primer elemento es el identificador y el segundo el nombre.
-  (cons id nombre))
-
-
+(define (crear-biblioteca libros usuarios prestamos max-libros dias-max tasa-multa limite-deuda dias-retraso fecha-inicial) ;RF05
+  ;Crea un tipo de dato que representa una biblioteca con su configuracion
+  (list libros usuarios prestamos max-libros dias-max tasa-multa limite-deuda dias-retraso fecha-inicial))
 ;Selectores
 
 ;Modificadores

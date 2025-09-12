@@ -3,11 +3,10 @@
 ;__________________ DEFINICIONES______________________
 
 ;Constructores 
-(define (crear-usuario id nombre)
-  ;un usuario es un par en donde el primer elemento es el identificador y el segundo el nombre.
-  (cons id nombre))
-
-
+(define (crear-prestamo id id-usuario id-libro fecha-prestamo dias-solicitados) ;RF04
+  ;Crea un tipo de dato que es una lista con los factores que componen un prestamos
+  (list id id-usuario id-libro fecha-prestamos dias-solicitados)))
+  
 ;Selectores
 
 ;Modificadores
