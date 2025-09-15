@@ -1,5 +1,6 @@
 #lang scheme
 (provide (all-defined-out)) ;Funcion que importa todas las definiciones
+
 ;__________________ DEFINICIONES______________________
 
 ;Constructores 
