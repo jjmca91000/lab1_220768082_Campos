@@ -30,7 +30,9 @@
      biblioteca))
   
 ;Pertenencia
- 
+(define (libro-disponible? biblioteca id-libro) ;RF12
+  (if (eq? (buscar-libro biblioteca "id" id-libro) '()) #f #t))
+
 ;Otros
 (define (book-find booklst id)
   ;Funcion propia que tiene por recorrido un booleano en la cual para retornarlo filtra dentro de una lista de libros todos los libros que se encuentren con el mismo identificador.
