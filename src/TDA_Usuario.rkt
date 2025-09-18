@@ -6,22 +6,27 @@
 ;Constructores 
 (define (crear-usuario id nombre) ;RF02
   ;un usuario es una lista en donde el primer elemento es el identificador, el segundo el nombre, el tercero su deuda y lo ultimo su estado.
-  (list id nombre 0 #t))
+  (list id nombre 0 #f))
 
 ;Selectores
 (define (obtener-usuario biblioteca id) ;RF08
   ;Busca usuario dentro de una biblioteca mediante su id, "filter" retorna null si no se encuentra
   (filter (lambda (x) (= id (car x))) (list-ref biblioteca 1)))
+
+(define (obtener-deuda usuario);RF14
+  (list-ref usuario 2))
  
 ;Modificadores
 (require "TDA_Biblioteca.rkt")
 (define (registrar-usuario biblioteca usuario) ;RF07
   (if (not (user-find (list-ref biblioteca 1) (car usuario)))
-     #t;(crear-biblioteca (list-ref biblioteca 0) (store-user (list-ref biblioteca 1) usuario) (list-ref biblioteca 2) (list-ref biblioteca 3) (list-ref biblioteca 4) (list-ref biblioteca 5) (list-ref biblioteca 6) (list-ref biblioteca 7) (list-ref biblioteca 8))  
-     #f;biblioteca
+     (crear-biblioteca (list-ref biblioteca 0) (store-user (list-ref biblioteca 1) usuario) (list-ref biblioteca 2) (list-ref biblioteca 3) (list-ref biblioteca 4) (list-ref biblioteca 5) (list-ref biblioteca 6) (list-ref biblioteca 7) (list-ref biblioteca 8))  
+     biblioteca
      ))
 
 ;Pertenencia
+(define (usuario-suspendido? usuario) ;RF13
+  (list-ref usuario 3))
 
 ;Otros
 (define (user-find userlst id)

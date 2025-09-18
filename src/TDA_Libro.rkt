@@ -40,7 +40,7 @@
       #t
       #f))
 
-(define (in-string? reference input) ;Falta terminar la funcion
+(define (in-string? reference input) 0) ;Falta terminar la funcion
   
   
   
