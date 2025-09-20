@@ -10,12 +10,12 @@
 
 ;Selectores
 (define (buscar-libro biblioteca criterio valor) ;RF09
-  (cond (equal? (string-downcase criterio) "id")
-          (filter (lambda (x) (= valor (car x))) (list-ref biblioteca 3))
-        (equal? (string-downcase criterio) "autor")
-          (filter (lambda (x) (in-string? (string-downcase valor) (list-ref x 2)) (list-ref biblioteca 3)))
-        (equal? (string-downcase criterio) "titulo")
-          (filter (lambda (x) (in-string? (string-downcase valor) (list-ref x 1)) (list-ref biblioteca 3)))))
+  (cond [(equal? (string-downcase criterio) "id")
+          (car (filter (lambda (x) (= valor (car x))) (list-ref biblioteca 3)))]
+        [(equal? (string-downcase criterio) "autor")
+          (car (filter (lambda (x) (in-string? (string-downcase valor) (list-ref x 2)) (list-ref biblioteca 3))))]
+        [(equal? (string-downcase criterio) "titulo")
+          (car (filter (lambda (x) (in-string? (string-downcase valor) (list-ref x 1)) (list-ref biblioteca 3))))]))
 
 (define (get-libro-id libro) ;RF10
   (car libro))
