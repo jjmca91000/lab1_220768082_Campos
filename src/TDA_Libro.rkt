@@ -5,8 +5,8 @@
 
 ;Constructores 
 (define (crear-libro id titulo autor) ;RF03
-  ;un libro es una lista en donde los elementos son id titulo y autor.
-  (list id (string-downcase titulo) (string-downcase autor)))
+  ;un libro es una lista en donde los elementos son id, titulo, autor y disponibilidad. (titulo y autor insensitive)
+  (list id (string-downcase titulo) (string-downcase autor) #t))
 
 ;Selectores
 (define (buscar-libro biblioteca criterio valor) ;RF09
@@ -22,25 +22,23 @@
   
 
 ;Modificadores
-(require "TDA_Biblioteca.rkt")
-(define (agregar-libro biblioteca libro) ;RF06
-  ;Si no se encuentra un libro en la biblioteca (usando la funcion propia book-find) se crea una biblioteca identica pero metiendo el libro en el inicio de la lista (si se encuentra no se hace) esto con el fin de modificar la biblioteca.
-  (if (not (book-find (car biblioteca) (car libro)))
-     (crear-biblioteca (cons libro (car biblioteca)) (list-ref biblioteca 1) (list-ref biblioteca 2) (list-ref biblioteca 3) (list-ref biblioteca 4) (list-ref biblioteca 5) (list-ref biblioteca 6) (list-ref biblioteca 7) (list-ref biblioteca 8))  
-     biblioteca))
-  
+
 ;Pertenencia
 (define (libro-disponible? biblioteca id-libro) ;RF12
   (if (eq? (buscar-libro biblioteca "id" id-libro) '()) #f #t))
 
 ;Otros
-(define (book-find booklst id)
-  ;Funcion propia que tiene por recorrido un booleano en la cual para retornarlo filtra dentro de una lista de libros todos los libros que se encuentren con el mismo identificador.
-  (if (not(eq? (filter (lambda (x) (= id (car x))) booklst) '()))
-      #t
-      #f))
+(define (in-string? ref inp) ;falta verificar algunos casos de la funcion como por ejemplo ABCA VS ABA pero funciona para la mayoria de casos
+  (define (in-string?rec reference input aux)
+    (if (null? input)
+        #t
+        (if (null? reference)
+            #f
+            (if (char=? (car reference) (car input))
+                (in-string?rec (cdr reference) (cdr input) aux)
+                (in-string?rec (cdr reference) aux aux)))))
+  (in-string?rec (string->list ref) (string->list inp) (string->list inp)))
 
-(define (in-string? reference input) 0) ;Falta terminar la funcion
   
   
   
