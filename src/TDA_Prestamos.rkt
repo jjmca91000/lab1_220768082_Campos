@@ -3,28 +3,31 @@
 
 ;__________________ DEFINICIONES______________________
 
-;Constructores 
+;.........Constructores......... 
 (define (crear-prestamo id id-usuario id-libro fecha-prestamo dias-solicitados) ;RF04
-  ;Crea un tipo de dato que es una lista con los factores que componen un prestamos
+  ;DOM= ;REC= ;DESC= Crea un tipo de dato que es una lista con los factores que componen un prestamos
   (list id id-usuario id-libro fecha-prestamo dias-solicitados))
   
-;Selectores
+;.........Selectores.........
+(define (get-id-libro-prestamo prestamo)
+  (list-ref prestamo 2))
+
 (define (dia fecha)
-    ;Funcion propia que toma una fecha (string) y devuelve el componente como un numero (int)
+    ;DOM= ;REC= ;DESC= Funcion propia que toma una fecha (string) y devuelve el componente como un numero (int)
     (string->number (list->string (list (car (string->list fecha)) (car (cdr (string->list fecha)))))))
 
 (define (mes fecha)
-    ;Funcion propia que toma una fecha (string) y devuelve el componente como un numero (int)
+    ;DOM= ;REC= ;DESC= Funcion propia que toma una fecha (string) y devuelve el componente como un numero (int)
     (string->number (list->string (list (list-ref (string->list fecha) 3) (list-ref (string->list fecha) 4)))))
 
 (define (get-componente entero)
-  ;Funcion propia que toma una numero y lo formatea como un componente de una fecha (mes o dia)
+  ;DOM= ;REC= ;DESC= Funcion propia que toma una numero y lo formatea como un componente de una fecha (mes o dia)
   (if (> 10 entero)
       (append (string->list "0") (string->list (number->string entero)))
       (string->list (number->string entero))))
 
-(define (obtener-fecha-vencimiento prestamo);RF15 
-
+(define (obtener-fecha-vencimiento prestamo);RF15
+  ;DOM= ;REC= ;DESC= 
   (define (recursiveExpirationDate fecha-prestamo dias-solicitados)
       
     (if (>= 30 (+ (dia fecha-prestamo) dias-solicitados))
@@ -42,7 +45,7 @@
   (recursiveExpirationDate (list-ref prestamo 3) (list-ref prestamo 4)))
 
 (define (calcular-dias-retraso fecha-venc fecha-actual);RF16
-
+  ;DOM= ;REC= ;DESC=
   (define (recursiveDelayDays fecha-venc fecha-actual dias)
     (if (= (mes fecha-venc) (mes fecha-actual))
         (+ dias (- (dia fecha-actual) (dia fecha-venc)))
@@ -55,10 +58,6 @@
 (define (calcular-multa prestamo fecha-actual tasa);RF17
   (* (calcular-dias-retraso (obtener-fecha-vencimiento prestamo) fecha-actual) tasa))
 
-
-
-;Modificadores
-
-;Pertenencia
-
-;Abstraccion
+;.........Modificadores.........
+;LAS MODIFICACIONES DEL USUARIO SE HACEN DENTRO DE LA BIBLIOTECA
+;.........Pertenencia.........

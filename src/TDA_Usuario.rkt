@@ -3,21 +3,31 @@
 
 ;__________________ DEFINICIONES______________________
 
-;Constructores 
+;.........Constructores......... 
 (define (crear-usuario id nombre) ;RF02
-  ;un usuario es una lista en donde el primer elemento es el identificador, el segundo el nombre, el tercero su deuda y lo ultimo si esta suspendido o no.
+  ;DOM= ;REC= ;DESC= un usuario es una lista en donde el primer elemento es el identificador, el segundo el nombre, el tercero su deuda y lo ultimo si esta suspendido o no.
   (list id nombre 0 #f))
 
-;Selectores
-(define (obtener-usuario biblioteca id) ;RF08
-  ;Busca usuario dentro de una biblioteca mediante su id, "filter" retorna null si no se encuentra
-  (filter (lambda (x) (= id (car x))) (list-ref biblioteca 1)))
+;.........Selectores.........
+(define (obtener-id usuario)
+  ;DOM= ;REC= ;DESC= 
+  (list-ref usuario 0))
+
+(define (obtener-nombre usuario)
+  ;DOM= ;REC= ;DESC= 
+  (list-ref usuario 1))
 
 (define (obtener-deuda usuario);RF14
+  ;DOM= ;REC= ;DESC= 
   (list-ref usuario 2))
- 
-;Modificadores
 
-;Pertenencia
+(define (obtener-estado usuario);RF14
+  ;DOM= ;REC= ;DESC= 
+  (list-ref usuario 3))
+
+;.........Modificadores.........
+;LAS MODIFICACIONES DEL USUARIO SE HACEN DENTRO DE LA BIBLIOTECA
+
+;.........Pertenencia.........
 (define (usuario-suspendido? usuario) ;RF13
   (list-ref usuario 3))

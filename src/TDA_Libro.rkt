@@ -3,32 +3,30 @@
 
 ;__________________ DEFINICIONES______________________
 
-;Constructores 
+;.........Constructores......... 
 (define (crear-libro id titulo autor) ;RF03
-  ;un libro es una lista en donde los elementos son id, titulo, autor y disponibilidad. (titulo y autor insensitive)
+  ;DOM= ;REC= ;DESC= un libro es una lista en donde los elementos son id, titulo, autor y disponibilidad. (titulo y autor insensitive)
   (list id (string-downcase titulo) (string-downcase autor) #t))
 
-;Selectores
-(define (buscar-libro biblioteca criterio valor) ;RF09
-  (cond [(equal? (string-downcase criterio) "id")
-          (car (filter (lambda (x) (= valor (car x))) (list-ref biblioteca 3)))]
-        [(equal? (string-downcase criterio) "autor")
-          (car (filter (lambda (x) (in-string? (string-downcase valor) (list-ref x 2)) (list-ref biblioteca 3))))]
-        [(equal? (string-downcase criterio) "titulo")
-          (car (filter (lambda (x) (in-string? (string-downcase valor) (list-ref x 1)) (list-ref biblioteca 3))))]))
-
+;.........Selectores.........
 (define (get-libro-id libro) ;RF10
+  ;DOM= ;REC= ;DESC= 
   (car libro))
+
+(define (titulo libro)
+  (list-ref libro 1))
+
+(define (autor libro)
+  (list-ref libro 2))
   
 
-;Modificadores
+;.........Modificadores.........
+;LAS MODIFICACIONES DEL USUARIO SE HACEN DENTRO DE LA BIBLIOTECA
 
-;Pertenencia
-(define (libro-disponible? biblioteca id-libro) ;RF12
-  (if (eq? (buscar-libro biblioteca "id" id-libro) '()) #f #t))
-
-;Otros
-(define (in-string? ref inp) ;falta verificar algunos casos de la funcion como por ejemplo ABCA VS ABA pero funciona para la mayoria de casos
+;.........Pertenencia.........
+;.........Otros.........
+(define (in-string? ref inp) 
+  ;DOM= ;REC= ;DESC= 
   (define (in-string?rec reference input aux)
     (if (null? input)
         #t
@@ -40,7 +38,3 @@
   (in-string?rec (string->list ref) (string->list inp) (string->list inp)))
 
   
-  
-  
-
-;Abstraccion
