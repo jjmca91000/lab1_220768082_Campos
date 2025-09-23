@@ -56,9 +56,18 @@
         [(equal? (string-downcase criterio) "titulo")
           (car (filter (lambda (x) (in-string? (string-downcase valor) (list-ref x 1)) (libros biblioteca))))]))
 
-(define (get-prestamo-bylibro prestamos id-libro)
-  ;DOM= prestamo X id-libro ;REC= prestamo ;DESC= Busca un prestamo por id de libro en lista prestamos.
+(define (get-prestamos-bylibro prestamos id-libro)
+  ;DOM= prestamos X id-libro ;REC= prestamo ;DESC= Busca un prestamo por id de libro en lista prestamos.
   (car (filter (lambda (x) (= id-libro (get-id-libro-prestamo x))) prestamos)))
+
+(define (get-prestamos-byusuario prestamos id-usuario)
+  ;DOM= prestamos X id-usuario ;REC= prestamo ;DESC= encuentra una lista de prestamos por id de usuario en lista prestamos.
+  (filter (lambda (x) (= id-usuario (get-id-usuario-prestamo x))) prestamos))
+
+(define (get-prestamo-byid prestamos id-prestamo)
+  ;DOM= prestamos X id-prestamo ;REC= prestamo ;DESC= encuentra una lista de prestamos por id de usuario en lista prestamos.
+  (filter (lambda (x) (= id-prestamo (get-id-prestamo x))) prestamos))
+
 
 ;.........Modificadores.........
 
@@ -71,8 +80,8 @@
 
 ;FUNCIONES PARA MODIFICAR LIBROS
 (define (agregar-libro biblioteca libro) ;RF06
-  ;DOM= ;REC= ;DESC= Si no se encuentra un libro en la biblioteca (usando la funcion propia id-find) se crea una biblioteca identica pero metiendo el libro en el inicio de la lista (si se encuentra no se hace) esto con el fin de modificar la biblioteca.
-  (if (not (id-find (libros biblioteca) (car libro)))
+  ;DOM= ;REC= ;DESC= Si no se encuentra un libro en la biblioteca (usando la funcion propia id-find?) se crea una biblioteca identica pero metiendo el libro en el inicio de la lista (si se encuentra no se hace) esto con el fin de modificar la biblioteca.
+  (if (not (id-find? (libros biblioteca) (car libro)))
      (crear-biblioteca (store-end (libros biblioteca) libro) (usuarios biblioteca) (prestamos biblioteca) (max-libros biblioteca) (dias-max biblioteca) (tasa-multa biblioteca) (limite-deuda biblioteca) (dias-retraso biblioteca) (fecha-inicial biblioteca) (get-fecha biblioteca))  
      biblioteca))
 
@@ -91,7 +100,7 @@
 ;FUNCIONES PARA MODIFICAR USUARIOS
 (define (registrar-usuario biblioteca usuario) ;RF07
   ;DOM= ;REC= ;DESC=
-  (if (not (id-find (list-ref biblioteca 1) (car usuario)))
+  (if (not (id-find? (list-ref biblioteca 1) (car usuario)))
      (crear-biblioteca (libros biblioteca) (store-end (usuarios biblioteca) usuario) (prestamos biblioteca) (max-libros biblioteca) (dias-max biblioteca) (tasa-multa biblioteca) (limite-deuda biblioteca) (dias-retraso biblioteca) (fecha-inicial biblioteca) (get-fecha biblioteca))  
      biblioteca))
 
@@ -106,48 +115,65 @@
       biblioteca))
 
 ;FUNCIONES PARA MODIFICAR PRESTAMOS
+(define (libro-disponible? biblioteca id-libro) ;RF12
+  ;DOM= ;REC= ;DESC= FUNCION DE PERTENENCIA (helper)
+  (if (eq? (buscar-libro biblioteca "id" id-libro) '())
+      #f
+      (list-ref (buscar-libro biblioteca "id" id-libro) 3)))
+
 (define (tomar-prestamo biblioteca id-usuario id-libro dias-solicitados fecha-actual);RF18
   ;DOM= ;REC= ;DESC=
-  (if (and (libro-disponible? (buscar-libro biblioteca "id" id-libro)) (not (usuario-suspendido? (obtener-usuario biblioteca id-usuario))) (< (obtener-deuda (obtener-usuario biblioteca id-usuario)) (limite-deuda biblioteca)))
+  (if (and (libro-disponible? biblioteca id-libro) (not (usuario-suspendido? (obtener-usuario biblioteca id-usuario))) (< (obtener-deuda (obtener-usuario biblioteca id-usuario)) (limite-deuda biblioteca)))
       (crear-biblioteca (prestar-libro (libros biblioteca) (buscar-libro biblioteca "id" id-libro)) (usuarios biblioteca) (store-end (prestamos biblioteca) (crear-prestamo (tomar-id (prestamos biblioteca)) id-usuario id-libro fecha-actual dias-solicitados)) (max-libros biblioteca) (dias-max biblioteca) (tasa-multa biblioteca) (limite-deuda biblioteca) (dias-retraso biblioteca) (fecha-inicial biblioteca) (get-fecha biblioteca))
       biblioteca))
 
 (define (actualiza-deuda biblioteca id-usuario id-libro fecha-actual)
   ;DOM= ;REC= ;DESC=
-  (crear-biblioteca (libros biblioteca) (store-end (eliminar-usuario (usuarios biblioteca) id-usuario) (list id-usuario (obtener-nombre (obtener-usuario biblioteca id-usuario)) (+ (calcular-multa (get-prestamo-bylibro (prestamos biblioteca) id-libro) fecha-actual (tasa-multa biblioteca)) (obtener-deuda (obtener-usuario biblioteca id-usuario))) (obtener-estado (obtener-usuario biblioteca id-usuario))))))
+  (crear-biblioteca (libros biblioteca) (store-end (eliminar-usuario (usuarios biblioteca) id-usuario) (list id-usuario (obtener-nombre (obtener-usuario biblioteca id-usuario)) (+ (calcular-multa (get-prestamos-bylibro (prestamos biblioteca) id-libro) fecha-actual (tasa-multa biblioteca)) (obtener-deuda (obtener-usuario biblioteca id-usuario))) (obtener-estado (obtener-usuario biblioteca id-usuario))))))
 
 (define (devolver-libro biblioteca id-usuario id-libro fecha-actual) ;RF19
   ;DOM= ;REC= ;DESC=
-  (if (< (limite-deuda biblioteca) ((lambda (x) (+ (calcular-multa (get-prestamo-bylibro (prestamos biblioteca) id-libro) fecha-actual (tasa-multa biblioteca)) x)) (obtener-deuda (obtener-usuario biblioteca id-usuario))))
+  (if (< (limite-deuda biblioteca) ((lambda (x) (+ (calcular-multa (get-prestamos-bylibro (prestamos biblioteca) id-libro) fecha-actual (tasa-multa biblioteca)) x)) (obtener-deuda (obtener-usuario biblioteca id-usuario))))
       (actualiza-deuda (suspender-usuario (crear-biblioteca (disponibiliza-libro (libros biblioteca) (buscar-libro biblioteca "id" id-libro)) (usuarios biblioteca) (prestamos biblioteca) (max-libros biblioteca) (dias-max biblioteca) (tasa-multa biblioteca) (limite-deuda biblioteca) (dias-retraso biblioteca) (fecha-inicial biblioteca) (get-fecha biblioteca)) id-usuario) id-usuario id-libro fecha-actual)
       (actualiza-deuda (crear-biblioteca (disponibiliza-libro (libros biblioteca) (buscar-libro biblioteca "id" id-libro)) (usuarios biblioteca) (prestamos biblioteca) (max-libros biblioteca) (dias-max biblioteca) (tasa-multa biblioteca) (limite-deuda biblioteca) (dias-retraso biblioteca) (fecha-inicial biblioteca) (get-fecha biblioteca)) id-usuario id-libro fecha-actual)))
-      
-;.........Pertenencia.........
-(define (libro-disponible? biblioteca id-libro) ;RF12
-  ;DOM= ;REC= ;DESC= 
-  (if (eq? (buscar-libro biblioteca "id" id-libro) '())
-      #f
-      (list-ref (buscar-libro biblioteca "id" id-libro) 3)))
 
+(define (eliminar-prestamo prestamos id-prestamo)
+   ;DOM= lista de prestamos X id del prestamo ;REC= lista de prestamos; DESC= Elimina un prestamo por id de la lista de prestamos. 
+  (filter (lambda (x) (not (= id-prestamo (get-id-prestamo x)))) prestamos))
+
+(define (prestamo-existe? id-prestamo prestamos)
+    (if (null? (filter (lambda (x) (= id-prestamo (car x))) prestamos))
+      #f
+      #t))
+
+(define (renovar-prestamo biblioteca) (lambda (id-prestamo) (lambda (dias-extra) (lambda (fecha-actual) ;RF22
+  ;DOM= ;REC= ;DESC=
+  (let ([prestamo (get-prestamo-byid (prestamos biblioteca) id-prestamo)])
+  (if (or (not (prestamo-existe? id-prestamo (prestamos biblioteca))) (usuario-suspendido? (obtener-usuario biblioteca (get-id-usuario-prestamo prestamo))) (not (= (calcular-dias-retraso (obtener-fecha-vencimiento prestamo) fecha-actual) 0)) (> (+ dias-extra (get-dias-solicitados-prestamo prestamo)) (dias-max biblioteca)))
+    biblioteca
+    (crear-biblioteca (libros biblioteca) (usuarios biblioteca) (store-end (eliminar-prestamo (prestamos biblioteca) id-prestamo) (crear-prestamo id-prestamo (get-id-usuario-prestamo prestamo) (get-id-libro-prestamo prestamo) fecha-actual (+ dias-extra (get-dias-solicitados-prestamo prestamo)))) (max-libros biblioteca) (dias-max biblioteca) (tasa-multa biblioteca) (limite-deuda biblioteca) (dias-retraso biblioteca) (fecha-inicial biblioteca) (get-fecha biblioteca))))))))
+  
+;.........Pertenencia.........
 (define (debe-suspenderse? biblioteca id-usuario fecha-actual) ;RF20
   ;DOM= ;REC= ;DESC=
-  (null? (filter "que todos sean distintos de falso" (map (lambda (x) (if (and (< (limite-deuda biblioteca) (+ (calcular-multa x fecha-actual (tasa-multa biblioteca)) (obtener-deuda (obtener-usuario biblioteca id-usuario)))) (= (calcular-dias-retraso (obtener-fecha-vencimiento x) fecha-actual) 0)))) (filter (lambda (x) (not (= id-usuario ("OBTENER ID DE USUARIO PRESTAMO" x)))) (prestamos biblioteca))
+  (if (null? (filter (lambda (x) (eq? x #t)) (map (lambda (x) (if (or (< (limite-deuda biblioteca) (+ (calcular-multa x fecha-actual (tasa-multa biblioteca)) (obtener-deuda (obtener-usuario biblioteca id-usuario)))) (> (calcular-dias-retraso (obtener-fecha-vencimiento x) fecha-actual) (dias-retraso biblioteca))) #t #f)) (get-prestamos-byusuario (prestamos biblioteca) id-usuario))))
+      #t
+      #f))
            
-  
+(define (id-find? lst id)
+  ;DOM= ;REC= ;DESC= Funcion propia que tiene por recorrido un booleano en la cual para retornarlo filtra dentro de una lista de libros todos los libros que se encuentren con el mismo identificador.
+  (if (not(eq? (filter (lambda (x) (= id (car x))) lst) '()))
+      #t
+      #f))
 
 ;.........Otros.........
 (define (tomar-id lst)
   ;DOM= ;REC= ;DESC= Funcion propia que genera un id que este disponible en la lista dada usando recursion por fuerza bruta
   (define (recTomar-id lst i)
-    (if (not (id-find lst i))
+    (if (not (id-find? lst i))
         i
         (recTomar-id lst (+ i 1))))
     (recTomar-id lst 0))
         
        
-(define (id-find lst id)
-  ;DOM= ;REC= ;DESC= Funcion propia que tiene por recorrido un booleano en la cual para retornarlo filtra dentro de una lista de libros todos los libros que se encuentren con el mismo identificador.
-  (if (not(eq? (filter (lambda (x) (= id (car x))) lst) '()))
-      #t
-      #f))
 

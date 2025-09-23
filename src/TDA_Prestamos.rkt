@@ -9,8 +9,17 @@
   (list id id-usuario id-libro fecha-prestamo dias-solicitados))
   
 ;.........Selectores.........
+(define (get-id-prestamo prestamo)
+  (list-ref prestamo 0))
+
+(define (get-id-usuario-prestamo prestamo)
+  (list-ref prestamo 1))
+
 (define (get-id-libro-prestamo prestamo)
   (list-ref prestamo 2))
+
+(define (get-dias-solicitados-prestamo prestamo)
+  (list-ref prestamo 4))
 
 (define (dia fecha)
     ;DOM= ;REC= ;DESC= Funcion propia que toma una fecha (string) y devuelve el componente como un numero (int)
@@ -56,6 +65,7 @@
        (recursiveDelayDays fecha-venc fecha-actual 0)))
 
 (define (calcular-multa prestamo fecha-actual tasa);RF17
+  ;DOM= ;REC= ;DESC=
   (* (calcular-dias-retraso (obtener-fecha-vencimiento prestamo) fecha-actual) tasa))
 
 ;.........Modificadores.........
