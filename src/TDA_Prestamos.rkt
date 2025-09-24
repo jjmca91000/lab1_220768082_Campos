@@ -6,7 +6,7 @@
 ;.........Constructores......... 
 (define (crear-prestamo id id-usuario id-libro fecha-prestamo dias-solicitados) ;RF04
   ;DOM= ;REC= ;DESC= Crea un tipo de dato que es una lista con los factores que componen un prestamos
-  (list id id-usuario id-libro fecha-prestamo dias-solicitados))
+  (list id id-usuario id-libro fecha-prestamo dias-solicitados #t))
   
 ;.........Selectores.........
 (define (get-id-prestamo prestamo)
@@ -69,5 +69,8 @@
   (* (calcular-dias-retraso (obtener-fecha-vencimiento prestamo) fecha-actual) tasa))
 
 ;.........Modificadores.........
-;LAS MODIFICACIONES DEL USUARIO SE HACEN DENTRO DE LA BIBLIOTECA
+;LAS MODIFICACIONES DEL PRESTAMO SE HACEN DENTRO DE LA BIBLIOTECA
 ;.........Pertenencia.........
+(define (prestamo-activo? prestamo)
+  ;DOM= ;REC= ;DESC= 
+  (list-ref prestamo 5))

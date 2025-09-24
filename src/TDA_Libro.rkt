@@ -21,9 +21,9 @@
   
 
 ;.........Modificadores.........
-;LAS MODIFICACIONES DEL USUARIO SE HACEN DENTRO DE LA BIBLIOTECA
-
+;LAS MODIFICACIONES DEL LIBRO SE HACEN DENTRO DE LA BIBLIOTECA
 ;.........Pertenencia.........
+
 ;.........Otros.........
 (define (in-string? ref inp) 
   ;DOM= ;REC= ;DESC= 
