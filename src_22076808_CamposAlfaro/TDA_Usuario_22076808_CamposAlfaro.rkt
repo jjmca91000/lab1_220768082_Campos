@@ -5,8 +5,11 @@
 
 ;.........Constructores......... 
 (define (crear-usuario id nombre) ;RF02
-  ;DOM= ;REC= ;DESC= un usuario es una lista en donde el primer elemento es el identificador, el segundo el nombre, el tercero su deuda y lo ultimo si esta suspendido o no.
+  ;DOM= int × string ;REC= Usuario ;DESC= Crea usuario con deuda 0 y activo, donde activo es que no esta suspendido (#f).
   (list id nombre 0 #f))
+
+(define (marcar-suspendido usuario)
+  (list (obtener-id usuario) (obtener-nombre usuario) (obtener-deuda usuario) #t))
 
 ;.........Selectores.........
 (define (obtener-id usuario)
@@ -18,16 +21,13 @@
   (list-ref usuario 1))
 
 (define (obtener-deuda usuario);RF14
-  ;DOM= ;REC= ;DESC= 
+ ;DOM= Usuario ;REC= int ;DESC= Retorna deuda acumulada.
   (list-ref usuario 2))
-
-(define (obtener-estado usuario);RF14
-  ;DOM= ;REC= ;DESC= 
-  (list-ref usuario 3))
 
 ;.........Modificadores.........
 ;LAS MODIFICACIONES DEL USUARIO SE HACEN DENTRO DE LA BIBLIOTECA
 
 ;.........Pertenencia.........
 (define (usuario-suspendido? usuario) ;RF13
+  ;DOM= Usuario ;REC= boolean ;DESC= Lee estado de suspensión del usuario.
   (list-ref usuario 3))

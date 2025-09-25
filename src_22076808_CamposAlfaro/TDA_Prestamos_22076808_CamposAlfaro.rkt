@@ -5,7 +5,7 @@
 
 ;.........Constructores......... 
 (define (crear-prestamo id id-usuario id-libro fecha-prestamo dias-solicitados) ;RF04
-  ;DOM= ;REC= ;DESC= Crea un tipo de dato que es una lista con los factores que componen un prestamos
+  ;DOM= int × int × int × string × int ;REC= Prestamo ;DESC= Crea un tipo de dato que es una lista con los factores que componen un prestamos
   (list id id-usuario id-libro fecha-prestamo dias-solicitados #t))
   
 ;.........Selectores.........
@@ -17,6 +17,9 @@
 
 (define (get-id-libro-prestamo prestamo)
   (list-ref prestamo 2))
+
+(define (get-fecha-prestamo prestamo)
+  (list-ref prestamo 3))
 
 (define (get-dias-solicitados-prestamo prestamo)
   (list-ref prestamo 4))
@@ -35,9 +38,7 @@
       (append (string->list "0") (string->list (number->string entero)))
       (string->list (number->string entero))))
 
-(define (obtener-fecha-vencimiento prestamo);RF15
-  ;DOM= ;REC= ;DESC= 
-  (define (recursiveExpirationDate fecha-prestamo dias-solicitados)
+ (define (recursiveExpirationDate fecha-prestamo dias-solicitados)
       
     (if (>= 30 (+ (dia fecha-prestamo) dias-solicitados))
         (list->string (append (get-componente (+ (dia fecha-prestamo) dias-solicitados)) (string->list "/") (get-componente (mes fecha-prestamo))))
@@ -50,11 +51,14 @@
             (if (= (+ (mes fecha-prestamo) 1) 13)
                 (recursiveExpirationDate (list->string (append (get-componente (dia fecha-prestamo)) (string->list "/") (get-componente 1))) (- dias-solicitados 30))
                 (recursiveExpirationDate (list->string (append (get-componente (dia fecha-prestamo)) (string->list "/") (get-componente (+ (mes fecha-prestamo) 1)))) (- dias-solicitados 30))))))
-  
-  (recursiveExpirationDate (list-ref prestamo 3) (list-ref prestamo 4)))
+
+
+(define (obtener-fecha-vencimiento prestamo);RF15
+  ;DOM= Prestamo ;REC= string ;DESC= Suma Fecha préstamo + días solicitados (30 días/mes) y utiliza recursion de cola.
+  (recursiveExpirationDate (get-fecha-prestamo prestamo) (get-dias-solicitados-prestamo prestamo)))
 
 (define (calcular-dias-retraso fecha-venc fecha-actual);RF16
-  ;DOM= ;REC= ;DESC=
+  ;DOM= string × string ;REC= int ;DESC= Funcion que calcula los Días que fecha actual supera al vencimiento (mayorque=0) mediante recursion de cola.
   (define (recursiveDelayDays fecha-venc fecha-actual dias)
     (if (= (mes fecha-venc) (mes fecha-actual))
         (+ dias (- (dia fecha-actual) (dia fecha-venc)))
@@ -65,7 +69,7 @@
        (recursiveDelayDays fecha-venc fecha-actual 0)))
 
 (define (calcular-multa prestamo fecha-actual tasa);RF17
-  ;DOM= ;REC= ;DESC=
+  ;DOM= Prestamo × string × int ;REC= int ;DESC= Días de retraso × tasa diaria (0 si no hay retraso).
   (* (calcular-dias-retraso (obtener-fecha-vencimiento prestamo) fecha-actual) tasa))
 
 ;.........Modificadores.........

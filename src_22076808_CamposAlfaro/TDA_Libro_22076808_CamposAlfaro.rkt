@@ -5,12 +5,12 @@
 
 ;.........Constructores......... 
 (define (crear-libro id titulo autor) ;RF03
-  ;DOM= ;REC= ;DESC= un libro es una lista en donde los elementos son id, titulo, autor y disponibilidad. (titulo y autor insensitive)
+  ;DOM= int × string × string ;REC= Libro ;DESC= un libro es una lista en donde los elementos son id, titulo, autor y disponibilidad. (titulo y autor insensitive)
   (list id (string-downcase titulo) (string-downcase autor) #t))
 
 ;.........Selectores.........
 (define (get-libro-id libro) ;RF10
-  ;DOM= ;REC= ;DESC= 
+  ;DOM= Libro ;REC= int ;DESC= Retorna ID del libro.
   (car libro))
 
 (define (titulo libro)
