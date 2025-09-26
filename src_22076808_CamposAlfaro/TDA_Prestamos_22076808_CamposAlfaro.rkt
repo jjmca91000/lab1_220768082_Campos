@@ -10,36 +10,41 @@
   
 ;.........Selectores.........
 (define (get-id-prestamo prestamo)
+   ;DOM= Prestamo ;REC= int ;DESC= Selector para obtener informacion clave del TDA. 
   (list-ref prestamo 0))
 
 (define (get-id-usuario-prestamo prestamo)
+  ;DOM= Prestamo ;REC= int ;DESC= Selector para obtener informacion clave del TDA.
   (list-ref prestamo 1))
 
 (define (get-id-libro-prestamo prestamo)
+  ;DOM= Prestamo ;REC= int ;DESC= Selector para obtener informacion clave del TDA.
   (list-ref prestamo 2))
 
 (define (get-fecha-prestamo prestamo)
+  ;DOM= Prestamo ;REC= string ;DESC= Selector para obtener informacion clave del TDA.
   (list-ref prestamo 3))
 
 (define (get-dias-solicitados-prestamo prestamo)
+  ;DOM= Prestamo ;REC= int ;DESC= Selector para obtener informacion clave del TDA.
   (list-ref prestamo 4))
 
 (define (dia fecha)
-    ;DOM= ;REC= ;DESC= Funcion propia que toma una fecha (string) y devuelve el componente como un numero (int)
+    ;DOM= string ;REC= int ;DESC= Funcion propia que toma una fecha (string) y devuelve el componente seleccionado como un numero (int)
     (string->number (list->string (list (car (string->list fecha)) (car (cdr (string->list fecha)))))))
 
 (define (mes fecha)
-    ;DOM= ;REC= ;DESC= Funcion propia que toma una fecha (string) y devuelve el componente como un numero (int)
+    ;DOM= string ;REC= int ;DESC= Funcion propia que toma una fecha (string) y devuelve el componente seleccionado como un numero (int)
     (string->number (list->string (list (list-ref (string->list fecha) 3) (list-ref (string->list fecha) 4)))))
 
 (define (get-componente entero)
-  ;DOM= ;REC= ;DESC= Funcion propia que toma una numero y lo formatea como un componente de una fecha (mes o dia)
+  ;DOM= int ;REC= string ;DESC= Funcion propia que toma una numero y lo formatea como un componente de una fecha (mes o dia)
   (if (> 10 entero)
       (append (string->list "0") (string->list (number->string entero)))
       (string->list (number->string entero))))
 
  (define (recursiveExpirationDate fecha-prestamo dias-solicitados)
-      
+    ;DOM= string × int ;REC= string ;DESC= Helper de RF15, Utiliza Recursion de Cola para sumar dias a una fecha y luego devolverlo nuevamente como fecha, se reinicia al pasar de año aunque no se tiene en cuenta el año en el que se esta. 
     (if (>= 30 (+ (dia fecha-prestamo) dias-solicitados))
         (list->string (append (get-componente (+ (dia fecha-prestamo) dias-solicitados)) (string->list "/") (get-componente (mes fecha-prestamo))))
 
@@ -58,7 +63,7 @@
   (recursiveExpirationDate (get-fecha-prestamo prestamo) (get-dias-solicitados-prestamo prestamo)))
 
 (define (calcular-dias-retraso fecha-venc fecha-actual);RF16
-  ;DOM= string × string ;REC= int ;DESC= Funcion que calcula los Días que fecha actual supera al vencimiento (mayorque=0) mediante recursion de cola.
+  ;DOM= string × string ;REC= int ;DESC= Funcion que calcula los Días que fecha actual supera al vencimiento (<=0) mediante recursion de cola.
   (define (recursiveDelayDays fecha-venc fecha-actual dias)
     (if (= (mes fecha-venc) (mes fecha-actual))
         (+ dias (- (dia fecha-actual) (dia fecha-venc)))
@@ -76,5 +81,5 @@
 ;LAS MODIFICACIONES DEL PRESTAMO SE HACEN DENTRO DE LA BIBLIOTECA
 ;.........Pertenencia.........
 (define (prestamo-activo? prestamo)
-  ;DOM= ;REC= ;DESC= 
+  ;DOM= Prestamo ;REC= booleano ;DESC= Revista el estado de un prestamo y lo retorna como booleano 
   (list-ref prestamo 5))

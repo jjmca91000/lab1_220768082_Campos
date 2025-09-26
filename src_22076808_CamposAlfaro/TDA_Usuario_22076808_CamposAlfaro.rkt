@@ -9,15 +9,16 @@
   (list id nombre 0 #f))
 
 (define (marcar-suspendido usuario)
+  ;DOM= Usuario ;REC= Usuario ;DESC= Crea un clon del usuario pero suspendido.
   (list (obtener-id usuario) (obtener-nombre usuario) (obtener-deuda usuario) #t))
 
 ;.........Selectores.........
 (define (obtener-id usuario)
-  ;DOM= ;REC= ;DESC= 
+  ;DOM= Usuario ;REC= int ;DESC= Selector para obtener informacion clave del TDA.
   (list-ref usuario 0))
 
 (define (obtener-nombre usuario)
-  ;DOM= ;REC= ;DESC= 
+  ;DOM= Usuario ;REC= string ;DESC= Selector para obtener informacion clave del TDA.
   (list-ref usuario 1))
 
 (define (obtener-deuda usuario);RF14

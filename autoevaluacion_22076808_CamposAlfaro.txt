@@ -1,0 +1,54 @@
+AUTOEVALUACIÓN — LABORATORIO (Escala: 0 | 0.25 | 0.5 | 0.75 | 1)
+Estudiante: Juan José Matías Campos Alfaro — 22076808-2
+RF01 — TDAs base (libro, usuario, préstamo): 1  Observaciones: La relaciones entre Bibliotecas de TDA y la gestión de funciones fue lo optimo teniendo en cuenta lo 
+______________________
+RF02 — crear-usuario: 1 Observaciones:
+______________________
+RF03 — crear-libro: 1 Observaciones:
+______________________
+RF04 — crear-préstamo: 1 Observaciones:
+______________________
+RF05 — crear-biblioteca/parámetros: 1 Observaciones:
+______________________
+RF06 — agregar-libro (sin duplicar ID): 1 Observaciones:
+______________________
+RF07 — registrar-usuario (al final): 1 Observaciones:
+______________________
+RF08 — obtener-usuario: 1 Observaciones:
+______________________
+RF09 — buscar-libro (insensible a mayúsculas): 0.75 Observaciones: Algun caso no funciona del todo (revisar DESARROLO informe o /docs/Pruebas)
+______________________
+RF10 — get-libro-id: 1 Observaciones:
+______________________
+RF11 — get-fecha: 1 Observaciones:
+______________________
+RF12 — libro-disponible?: 1 Observaciones:
+______________________
+RF13 — usuario-suspendido?: 1 Observaciones:
+______________________
+RF14 — obtener-deuda: 1 Observaciones:
+______________________
+RF15 — obtener-fecha-vencimiento: 1 Observaciones:
+______________________
+RF16 — calcular-días-retraso: 1 Observaciones:
+______________________
+RF17 — calcular-multa: 1 Observaciones:
+______________________
+RF18 — tomar-préstamo (validaciones): 1 Observaciones:
+______________________
+RF19 — devolver-libro (actualiza deuda/estado): 1 Observaciones:
+______________________
+RF20 — debe-suspenderse?: 1 Observaciones:
+______________________
+RF21 — suspender-usuario: 1 Observaciones:
+______________________
+RF22 — renovar-préstamo: 1 Observaciones:
+______________________
+RF23 — pagar-deuda: 1 Observaciones:
+______________________
+RF24 — historial-préstamos-usuario: 1 Observaciones: Dentro se utilizo un helper que utilizas HOFS
+______________________
+RF25 — historial-préstamos-sistema: 1 Observaciones:
+______________________
+RF26 — procesar-día (avance de fecha y reglas): 1 Observaciones:
+______________________

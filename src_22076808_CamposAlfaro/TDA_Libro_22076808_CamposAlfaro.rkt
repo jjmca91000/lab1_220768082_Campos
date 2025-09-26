@@ -5,7 +5,7 @@
 
 ;.........Constructores......... 
 (define (crear-libro id titulo autor) ;RF03
-  ;DOM= int × string × string ;REC= Libro ;DESC= un libro es una lista en donde los elementos son id, titulo, autor y disponibilidad. (titulo y autor insensitive)
+  ;DOM= int × string × string ;REC= Libro ;DESC= un libro es una lista en donde los elementos son id, titulo, autor y disponibilidad. (titulo y autor insensitive).
   (list id (string-downcase titulo) (string-downcase autor) #t))
 
 ;.........Selectores.........
@@ -14,19 +14,22 @@
   (car libro))
 
 (define (titulo libro)
+  ;DOM= Libro ;REC= string ;DESC= Retorna titulo del libro.
   (list-ref libro 1))
 
 (define (autor libro)
+  ;DOM= Libro ;REC= string ;DESC= Retorna autor del libro.
   (list-ref libro 2))
   
 
 ;.........Modificadores.........
 ;LAS MODIFICACIONES DEL LIBRO SE HACEN DENTRO DE LA BIBLIOTECA
 ;.........Pertenencia.........
+;Libro disponible hace uso de Biblioteca al buscar el libro asi que se dejo en TDA Biblioteca.
 
 ;.........Otros.........
 (define (in-string? ref inp) 
-  ;DOM= ;REC= ;DESC= 
+  ;DOM= string × string ;REC= string ;DESC= Funcion propia que ocupa recursion de cola para encontrar o no una serie de caracteres dentro de un string.
   (define (in-string?rec reference input aux)
     (if (null? input)
         #t

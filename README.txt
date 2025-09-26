@@ -9,5 +9,5 @@ El nombre de los TDA's fueron decididos en función del recorrido de los requisi
 
 Instrucciones:
 En /src fue almacenado el origen de las bibliotecas de TDA's junto con el script de prueba para el laboratorio.
-- Ingresar en /src
-- Abrir el Archivo pruebas_22076808_CamposAlfaro
+- Ingresar en /src_22076808_CamposAlfaro
+- Abrir el Archivo pruebas_22076808_CamposAlfaro.rkt

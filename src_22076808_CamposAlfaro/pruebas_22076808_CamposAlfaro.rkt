@@ -133,5 +133,57 @@
 (define b16 (tomar-prestamo b15 1 102 3 (get-fecha b15)))
 (display "✓ Préstamo exitoso - Jose activo nuevamente\n\n")
 
+;; ================================================
+;; 1) RF09 — buscar-libro (por id y por título)
+;; ================================================
+(display "=== BUSCAR LIBRO (RF09) ===\n")
+(display "Por id 101 → ") (display (buscar-libro b16 "id" 101)) (newline)
+(display "Por titulo 'hob' → ") (display (buscar-libro b16 "titulo" "hob")) (newline) (newline)
+
+;; ================================================
+;; 2) RF12 — libro-disponible?
+;;    (sobre el estado actual del sistema)
+;; ================================================
+(display "=== LIBRO DISPONIBLE? (RF12) ===\n")
+(display "'El Hobbit' (101) disponible? → ")
+(display (libro-disponible? b16 101)) (newline)
+(display "'1984' (102) disponible? → ")
+(display (libro-disponible? b16 102)) (newline) (newline)
+
+;; ==============================================================
+;; 3) RF04 + RF15 + RF16 + RF17 — paquete fechas y multa
+;;    (Creamos un préstamo aislado con RF04 para testear RF15–17)
+;; ==============================================================
+(display "=== FECHAS/MULTA (RF04+RF15+RF16+RF17) ===\n")
+(define p-demo (crear-prestamo 999 1 101 "01/01" 3)) ; (ajusta firma si difiere)
+(define venc-demo (obtener-fecha-vencimiento p-demo)) ; RF15
+(define atras-demo (calcular-dias-retraso venc-demo "05/01")) ; RF16
+(display "Vencimiento p-demo: ") (display venc-demo) (newline)
+(display "Atraso al 05/01: ") (display atras-demo) (display " dia(s)\n") (newline)
+
+;; ================================================
+;; RF22 — renovar-prestamo (curried)
+;; Firma usada: (((renovar-prestamo b) id-prestamo) dias-extra) fecha-actual -> Biblioteca
+;; ================================================
+(display "=== RENOVAR PRÉSTAMO (RF22) ===\n")
+(define idp  ;; id del préstamo existente a renovar
+  101001)    
+
+;; Renovación válida (0 días extra, sin atraso)
+(define bR ((((renovar-prestamo b16) idp) 0) (get-fecha b16)))
+(display "Renovación (0 días extra) aplicada? ") (display (not (eq? bR b16))) (newline)
+
+;; Rechazo por atraso (> 0): avanza 1 día y vuelve a intentar
+(define bLate (procesar-dia bR))  ; RF26
+(define bR2 ((((renovar-prestamo bLate) idp) 0) (get-fecha bLate)))
+(display "Rechazo por atraso (bR2 = bLate): ") (display (eq? bR2 bLate)) (newline) (newline)
+
+
+;; ================================================
+;; 5) RF25 — historial-prestamos-sistema
+;; ================================================
+(display "=== HISTORIAL SISTEMA (RF25) ===\n")
+
+(display (historial-prestamos-sistema b16))
 
 (display "\n===== FIN DEL SCRIPT =====\n")
